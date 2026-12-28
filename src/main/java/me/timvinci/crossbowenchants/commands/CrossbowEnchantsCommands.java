@@ -5,6 +5,7 @@ import me.timvinci.crossbowenchants.config.ConfigManager;
 import me.timvinci.crossbowenchants.config.CrossbowEnchantsConfig;
 import me.timvinci.crossbowenchants.util.TextStyler;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.CommandSourceStack;
 
@@ -18,7 +19,7 @@ public class CrossbowEnchantsCommands {
         CrossbowEnchantsConfig config = ConfigManager.getConfig();
         // Registering all the commands.
         CommandRegistrationCallback.EVENT.register((dispatcher, dedicated, environment) -> dispatcher.register(Commands.literal("crossbowenchants")
-            .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+            .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                 .then(Commands.literal("disable")
                         .executes(context -> modifyProperty(context, config::setEnabled, "Crossbow Enchants successfully", false))
                 )
